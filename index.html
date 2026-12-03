@@ -14,9 +14,9 @@
 <meta property="og:description" content="Dal 1960, tre generazioni di passione. Gioielli, orologi e riparazioni ad Airuno (LC).">
 <meta property="og:image" content="img/og-image.png">
 <meta property="og:locale" content="it_IT">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: caldo, elegante, da bottega di famiglia; poche parole, molta aria.
    IDEA: la vetrina di un orafo: velluto blu notte, oro, un astuccio aperto.
@@ -99,10 +99,14 @@ nav a:hover{color:var(--gold)}
 .photo svg{width:46px;height:46px;display:block;margin:0 auto 10px;opacity:.7}
 .photo.wide{aspect-ratio:16/10}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.stamp{z-index:1}
-.stamp{position:absolute;left:18px;bottom:18px;background:var(--navy);color:var(--cream);border-radius:14px;padding:14px 18px;text-align:left;line-height:1.3}
+.stamp{position:absolute;z-index:1;left:18px;bottom:18px;background:var(--navy);color:var(--cream);border-radius:14px;padding:14px 18px;text-align:left;line-height:1.3}
 .stamp b{display:block;font:500 34px 'Playfair Display',serif;color:var(--gold)}
 @media (max-width:760px){.story{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .photo{border-radius:14px}
+  .stamp{left:10px;bottom:10px;border-radius:10px;padding:8px 12px;font-size:13px}
+  .stamp b{font-size:24px}
+}
 
 /* gioielli */
 .navyband{background:var(--navy);color:var(--cream)}
@@ -110,13 +114,18 @@ nav a:hover{color:var(--gold)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(170px,19vw,236px);gap:14px;margin-bottom:40px}
 .gallery figure{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#141F35}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery figure:hover img{transform:scale(1.04)}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;font:500 18px 'Playfair Display',serif;color:var(--cream);background:linear-gradient(transparent,rgba(12,18,32,.85))}
 .g-tall{grid-row:span 2}
 .g-wide{grid-column:span 2}
 .g-wide img{object-position:50% 58%}
-@media (max-width:760px){.gallery{grid-template-columns:1fr;grid-auto-rows:auto}.gallery figure{aspect-ratio:16/11}.g-tall{grid-row:auto;aspect-ratio:1/1!important}.g-wide{grid-column:auto}}
+@media (max-width:760px){
+  /* su telefono: stessa composizione su 2 colonne invece di 4 foto una sotto l'altra */
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(124px,34vw,200px);gap:8px;margin-bottom:28px}
+  .gallery figure{border-radius:12px}
+  .gallery figcaption{padding:26px 10px 8px;font-size:14px;line-height:1.2}
+}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cat{border:1px solid rgba(201,165,92,.35);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
 .cat:hover{border-color:var(--gold);background:rgba(201,165,92,.07)}
@@ -124,7 +133,13 @@ nav a:hover{color:var(--gold)}
 .cat h3{font-size:20px;margin-bottom:4px}
 .cat p{font-size:15px;color:rgba(243,234,215,.72);line-height:1.45}
 @media (max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.cats{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .cats{gap:10px}
+  .cat{padding:14px 14px 16px;border-radius:14px}
+  .cat svg{width:26px;height:26px;margin-bottom:8px}
+  .cat h3{font-size:17px;margin-bottom:2px}
+  .cat p{font-size:13px;line-height:1.4}
+}
 .metals{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
 .metals>span:first-child{font-size:15px;color:rgba(243,234,215,.75);margin-right:6px}
 .chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-size:15px;background:rgba(243,234,215,.08)}
@@ -147,7 +162,11 @@ nav a:hover{color:var(--gold)}
 .how b{display:block;font:500 19px 'Playfair Display',serif;margin-bottom:4px}
 .how p{font-size:15px;color:var(--soft);line-height:1.5}
 @media (max-width:760px){.rep,.howto{grid-template-columns:1fr}}
-@media (max-width:480px){.svc{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .svc{gap:0 16px}
+  .svc li{gap:9px;padding:9px 0;font-size:15px;line-height:1.35}
+  .svc li::before{width:6px;height:6px}
+}
 
 .rev{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:center}
 .score{font:500 clamp(72px,9vw,104px)/1 'Playfair Display',serif;color:var(--gold)}
@@ -188,12 +207,77 @@ a.row:hover{box-shadow:0 0 0 1.5px var(--gold)}
 .wacard .note{font-size:14px;color:rgba(243,234,215,.65);margin-top:18px}
 @media (max-width:760px){.contact{grid-template-columns:1fr}}
 
+/* orari */
+.hours{background:#fff;border-radius:16px;padding:18px 20px 16px;margin-top:14px}
+.hours-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.hours-head .ic{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;flex:none}
+.hours-head .ic svg{width:20px;height:20px}
+.hours-head h3{font-size:22px;margin-right:auto}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;font-weight:500;line-height:1.2;background:#F1E9E6;color:#8C2F1F}
+.status i{width:9px;height:9px;border-radius:50%;background:#C0392B;flex:none}
+.status.open{background:#E5F2E7;color:#1E6B34}
+.status.open i{background:#2E9E4F;box-shadow:0 0 0 0 rgba(46,158,79,.5);animation:pulse 2s infinite}
+.status.soon{background:#FBF1DD;color:#7A5410}
+.status.soon i{background:#D99A1E}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(46,158,79,0)}100%{box-shadow:0 0 0 0 rgba(46,158,79,0)}}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px;font-size:15px}
+.days li+li{border-top:1px solid rgba(28,42,68,.08)}
+.days li span:last-child{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.days li em{font-style:normal}
+.days li[data-d="0"] span:last-child{color:#8C2F1F}
+.days li.today{background:var(--cream);border-top-color:transparent;font-weight:500}
+.days li.today+li{border-top-color:transparent}
+.days li.today span:last-child{color:var(--ink)}
+.hours-note{font-size:13px;color:var(--soft);margin-top:8px;padding:0 10px}
+
+/* mappa */
+.map{margin-top:clamp(32px,5vw,56px);border-radius:22px;overflow:hidden;height:clamp(300px,42vw,440px);background:radial-gradient(120% 90% at 30% 20%,#2C4A3B 0%,#1E3328 35%,#16243A 100%);position:relative}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px;color:var(--cream)}
+.map-ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),repeating-linear-gradient(-55deg,rgba(255,255,255,.03) 0 2px,transparent 2px 62px);pointer-events:none}
+.map-ph>*{position:relative}
+.map-ph .pin{width:42px;height:42px;color:var(--gold);margin-bottom:4px}
+.map-ph strong{font:500 clamp(20px,2.6vw,26px)/1.2 'Playfair Display',serif}
+.map-ph p{font-size:14px;color:rgba(243,234,215,.72);max-width:40ch}
+.map-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+
+@media (max-width:600px){
+  .info{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+  .info .row{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;min-height:0;border-radius:14px}
+  .info .row:nth-child(n+3){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+  .row .ic{width:36px;height:36px;border-radius:10px}
+  .row .ic svg{width:18px;height:18px}
+  .row small{font-size:12px}
+  .row strong{font-size:15px}
+  .row.email strong{word-break:break-all}
+  .hours{padding:14px 12px 12px;margin-top:10px;border-radius:14px}
+  .hours-head{gap:10px;margin-bottom:6px}
+  .hours-head .ic{width:36px;height:36px;border-radius:10px}
+  .hours-head h3{font-size:19px}
+  .status{font-size:13px;padding:5px 10px 5px 9px}
+  .days li{padding:6px 8px;font-size:14px}
+  .hours-note{font-size:12px;padding:0 8px}
+  .wacard{border-radius:18px;padding:20px 16px}
+  .wacard .ic{width:44px;height:44px;border-radius:12px;margin-bottom:12px}
+  .wacard .ic svg{width:24px;height:24px}
+  .wacard h3{font-size:22px;margin-bottom:6px}
+  .wacard>p{font-size:15px;margin-bottom:14px}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .quick a{min-height:52px;padding:10px 12px;font-size:14px;line-height:1.25;border-radius:12px}
+  .quick a span{font-size:18px}
+  .wacard .note{font-size:13px;margin-top:12px}
+  .map{height:300px;border-radius:18px}
+  .map-btns .btn{width:100%}
+}
+
 /* footer */
 footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-size:15px}
 .foot{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:32px}
 .foot svg{height:64px;width:auto}
 .foot h4{font:500 18px 'Playfair Display',serif;color:var(--cream);margin:0 0 10px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--gold)}
+.legal a{text-decoration:none}.legal a:hover{color:var(--gold)}
 .legal{border-top:1px solid rgba(243,234,215,.12);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
 @media (max-width:760px){.foot{grid-template-columns:1fr}}
 
@@ -245,7 +329,7 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
-    <a class="btn btn-head" href="https://wa.me/393898382416">Scrivici</a>
+    <a class="btn btn-head" href="https://wa.me/393420462294">Scrivici</a>
     <button class="menu-btn" id="menuBtn" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -279,7 +363,7 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
     <h1 class="rise d2">Dal 1960, tre generazioni di <em>passione</em></h1>
     <p class="rise d3">Gioielli, orologi e riparazioni ad Airuno, con la cura e la competenza di sempre.</p>
     <div class="cta rise d3">
-      <a class="btn btn-gold" href="https://wa.me/393898382416"><svg><use href="#i-wa"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn btn-gold" href="https://wa.me/393420462294"><svg><use href="#i-wa"/></svg>Scrivici su WhatsApp</a>
       <a class="btn btn-line" href="#storia">Scopri il negozio</a>
     </div>
     <a class="cue" href="#storia" aria-label="Scorri alla nostra storia"></a>
@@ -296,7 +380,7 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <p>Che si tratti di un piccolo pensiero o di un regalo importante, ci prendiamo il tempo di ascoltare, consigliare e accompagnare ogni persona con cortesia e professionalità, finché non trova quello che cerca.</p>
     </div>
     <div class="photo">
-      <img src="img/negozio.jpg" alt="La vetrina dell'Orologeria Oreficeria Biella in Via San Francesco ad Airuno" width="1024" height="768" loading="lazy">
+      <img src="img/negozio.jpg" alt="La vetrina dell'Orologeria Oreficeria Biella in Via San Francesco ad Airuno" width="1024" height="768" loading="lazy" decoding="async">
       <div class="stamp"><b>1960</b>tre generazioni<br>ad Airuno</div>
     </div>
   </div>
@@ -312,10 +396,10 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <p class="lead">Selezioniamo personalmente ogni pezzo, dal piccolo pensiero al regalo importante.</p>
     </div>
     <div class="gallery">
-      <figure class="g-tall"><img src="img/boccadamo.jpg" alt="Collana e orecchini Boccadamo con pietre azzurre" width="554" height="554" loading="lazy"><figcaption>Collane e orecchini</figcaption></figure>
-      <figure><img src="img/anello-collana.jpg" alt="Anello solitario e collana con punto luce su velluto blu" width="1376" height="768" loading="lazy"><figcaption>Anelli e punti luce</figcaption></figure>
-      <figure><img src="img/argenteria.jpg" alt="Cornice in argento con fiori, ciotole e profumatore in vetro rosa" width="1376" height="768" loading="lazy"><figcaption>Argenteria e idee regalo</figcaption></figure>
-      <figure class="g-wide"><img src="img/bracciali.jpg" alt="Due bracciali con pietre rosse e azzurre su velluto blu" width="1376" height="768" loading="lazy"><figcaption>Bracciali</figcaption></figure>
+      <figure class="g-tall"><img src="img/boccadamo.jpg" alt="Collana e orecchini Boccadamo con pietre azzurre" width="554" height="554" loading="lazy" decoding="async"><figcaption>Collane e orecchini</figcaption></figure>
+      <figure><img src="img/anello-collana.jpg" alt="Anello solitario e collana con punto luce su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Anelli e punti luce</figcaption></figure>
+      <figure><img src="img/argenteria.jpg" alt="Cornice in argento con fiori, ciotole e profumatore in vetro rosa" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Argenteria e idee regalo</figcaption></figure>
+      <figure class="g-wide"><img src="img/bracciali.jpg" alt="Due bracciali con pietre rosse e azzurre su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Bracciali</figcaption></figure>
     </div>
     <div class="cats" id="cats"></div>
     <div class="metals">
@@ -332,7 +416,7 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
         <h3>Creazioni su misura</h3>
         <p>Hai in mente un gioiello che non trovi? Lo realizziamo insieme, seguendo le tue idee e i tuoi desideri.</p>
       </div>
-      <a class="btn btn-gold" href="https://wa.me/393898382416?text=Buongiorno%2C%20vorrei%20realizzare%20un%20gioiello%20su%20misura%3A%20">Raccontaci la tua idea</a>
+      <a class="btn btn-gold" href="https://wa.me/393420462294?text=Buongiorno%2C%20vorrei%20realizzare%20un%20gioiello%20su%20misura%3A%20">Raccontaci la tua idea</a>
     </div>
   </div>
 </section>
@@ -376,11 +460,27 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <h2>Vieni a trovarci o scrivici</h2>
       <div class="info">
         <a class="row" href="tel:+393898382416"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Cellulare</small><strong>389 838 2416</strong></span></a>
-        <a class="row" href="https://wa.me/393898382416"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><strong>389 838 2416</strong></span></a>
+        <a class="row" href="https://wa.me/393420462294"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><strong>342 046 2294</strong></span></a>
         <a class="row" href="tel:+390399943374"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Negozio</small><strong>039 994 3374</strong></span></a>
         <a class="row email" href="mailto:oreficeriabiella.air@gmail.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><strong>oreficeriabiella.air@gmail.com</strong></span></a>
         <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Orologeria+Oreficeria+Biella+Via+San+Francesco+6+Airuno"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Dove siamo</small><strong>Via San Francesco 6, Airuno (LC)</strong></span></a>
-        <div class="row"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><small>Orari</small><strong>Lunedì 15:30–19:00</strong><br><strong>Mar–Sab 9:00–12:30 · 15:30–19:00</strong></span></div>
+      </div>
+      <div class="hours" id="orari">
+        <div class="hours-head">
+          <span class="ic"><svg><use href="#i-clock"/></svg></span>
+          <h3>Orari</h3>
+          <span class="status" id="status" hidden><i></i><span></span></span>
+        </div>
+        <ul class="days" id="days">
+          <li data-d="1"><span>Lunedì</span><span>15:30–19:00</span></li>
+          <li data-d="2"><span>Martedì</span><span>9:00–12:30 · 15:30–19:00</span></li>
+          <li data-d="3"><span>Mercoledì</span><span>9:00–12:30 · 15:30–19:00</span></li>
+          <li data-d="4"><span>Giovedì</span><span>9:00–12:30 · 15:30–19:00</span></li>
+          <li data-d="5"><span>Venerdì</span><span>9:00–12:30 · 15:30–19:00</span></li>
+          <li data-d="6"><span>Sabato</span><span>9:00–12:30 · 15:30–19:00</span></li>
+          <li data-d="0"><span>Domenica</span><span><em>Chiuso</em></span></li>
+        </ul>
+        <p class="hours-note">Nei giorni festivi gli orari possono variare.</p>
       </div>
     </div>
 
@@ -389,12 +489,26 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <h3>Scrivici su WhatsApp</h3>
       <p>Hai una domanda, un gioiello da riparare o un'idea da realizzare? Scrivici: ti rispondiamo il prima possibile.</p>
       <div class="quick">
-        <a href="https://wa.me/393898382416?text=Buongiorno%2C%20vorrei%20avere%20informazioni%20su%20">Informazioni su un prodotto<span>›</span></a>
-        <a href="https://wa.me/393898382416?text=Buongiorno%2C%20avrei%20bisogno%20di%20una%20riparazione%20per%20">Richiesta di riparazione<span>›</span></a>
-        <a href="https://wa.me/393898382416?text=Buongiorno%2C%20vorrei%20realizzare%20un%20gioiello%20su%20misura%3A%20">Creazione su misura<span>›</span></a>
-        <a href="https://wa.me/393898382416">Altro<span>›</span></a>
+        <a href="https://wa.me/393420462294?text=Buongiorno%2C%20vorrei%20avere%20informazioni%20su%20">Informazioni su un prodotto<span>›</span></a>
+        <a href="https://wa.me/393420462294?text=Buongiorno%2C%20avrei%20bisogno%20di%20una%20riparazione%20per%20">Richiesta di riparazione<span>›</span></a>
+        <a href="https://wa.me/393420462294?text=Buongiorno%2C%20vorrei%20realizzare%20un%20gioiello%20su%20misura%3A%20">Creazione su misura<span>›</span></a>
+        <a href="https://wa.me/393420462294">Altro<span>›</span></a>
       </div>
       <p class="note">Puoi anche inviarci una foto dell'oggetto da riparare: ci aiuta a darti subito un'idea.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="map" id="mappa">
+      <div class="map-ph">
+        <svg class="pin"><use href="#i-pin"/></svg>
+        <strong>Via San Francesco 6, 23881 Airuno (LC)</strong>
+        <p>La mappa viene caricata da Google solo se scegli di aprirla.</p>
+        <div class="map-btns">
+          <button type="button" class="btn btn-gold" id="mapLoad">Mostra la mappa satellitare</button>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Orologeria+Oreficeria+Biella+Via+San+Francesco+6+Airuno" target="_blank" rel="noopener">Apri in Google Maps</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -419,11 +533,11 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <div><h4>Contatti</h4><a href="tel:+393898382416">389 838 2416</a><br><a href="tel:+390399943374">039 994 3374</a><br><a href="mailto:oreficeriabiella.air@gmail.com">oreficeriabiella.air@gmail.com</a></div>
       <div><h4>Il negozio</h4>Via San Francesco 6<br>23881 Airuno (LC)<br>Orologeria, oreficeria, riparazioni<br>Creazioni su misura</div>
     </div>
-    <div class="legal"><span>© 2026 Orologeria Oreficeria Biella · P. IVA 03871560136</span><span>Informativa privacy · Cookie policy · Sito realizzato da <a href="https://www.kisostudio.it/" target="_blank" rel="noopener">Kiso Studio</a></span></div>
+    <div class="legal"><span>© 2026 Orologeria Oreficeria Biella · P. IVA 03871560136</span><span><a href="privacy.html">Informativa privacy</a> · <a href="cookie.html">Cookie policy</a> · Sito realizzato da <a href="https://www.kisostudio.it/" target="_blank" rel="noopener">Kiso Studio</a></span></div>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/393898382416" aria-label="Scrivici su WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="wa" href="https://wa.me/393420462294" aria-label="Scrivici su WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script>
 {
@@ -458,6 +572,49 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  // orari e indicatore aperto/chiuso (ora italiana)
+  const HOURS = { 0: [], 1: [[930, 1140]], 2: [[540, 750], [930, 1140]], 3: [[540, 750], [930, 1140]], 4: [[540, 750], [930, 1140]], 5: [[540, 750], [930, 1140]], 6: [[540, 750], [930, 1140]] };
+  const DAYS = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  const hhmm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const romeNow = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), m: +p.hour * 60 + +p.minute };
+  };
+  const status = document.getElementById('status');
+  const renderStatus = () => {
+    const { d, m } = romeNow();
+    document.querySelectorAll('#days li').forEach(li => li.classList.toggle('today', +li.dataset.d === d));
+    const slot = HOURS[d].find(([a, b]) => m >= a && m < b);
+    let cls, txt;
+    if (slot) {
+      const closing = slot[1] - m <= 30;
+      cls = closing ? 'soon' : 'open';
+      txt = closing ? `Chiude presto · alle ${hhmm(slot[1])}` : `Aperto ora · chiude alle ${hhmm(slot[1])}`;
+    } else {
+      cls = '';
+      const later = HOURS[d].find(([a]) => a > m);
+      if (later) txt = `Chiuso · apre alle ${hhmm(later[0])}`;
+      else {
+        for (let i = 1; i <= 7; i++) {
+          const nd = (d + i) % 7;
+          if (HOURS[nd].length) { txt = `Chiuso · apre ${i === 1 ? 'domani' : DAYS[nd]} alle ${hhmm(HOURS[nd][0][0])}`; break; }
+        }
+      }
+    }
+    status.className = 'status ' + cls;
+    status.lastElementChild.textContent = txt;
+    status.hidden = false;
+  };
+  renderStatus();
+  setInterval(renderStatus, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderStatus(); });
+
+  // mappa satellitare: caricata da Google solo su richiesta
+  document.getElementById('mapLoad').addEventListener('click', () => {
+    const map = document.getElementById('mappa');
+    map.innerHTML = '<iframe title="Mappa satellitare: Orologeria Oreficeria Biella, Via San Francesco 6, Airuno" src="https://maps.google.com/maps?q=Via%20San%20Francesco%206%2C%2023881%20Airuno%20LC&amp;t=k&amp;z=18&amp;hl=it&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+  });
 
   const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
