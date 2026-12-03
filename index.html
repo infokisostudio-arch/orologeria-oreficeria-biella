@@ -120,25 +120,15 @@ nav a:hover{color:var(--gold)}
 .g-tall{grid-row:span 2}
 .g-wide{grid-column:span 2}
 .g-wide img{object-position:50% 58%}
+.gallery picture{display:block;height:100%}
+.gallery img[src*="unoaerre"]{object-position:50% 30%}
+.gallery img[src*="anello-orecchini"]{object-position:50% 55%}
 @media (max-width:760px){
-  /* su telefono: stessa composizione su 2 colonne invece di 4 foto una sotto l'altra */
+  /* su telefono: stessa composizione su 2 colonne invece delle foto una sotto l'altra */
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(124px,34vw,200px);gap:8px;margin-bottom:28px}
   .gallery figure{border-radius:12px}
   .gallery figcaption{padding:26px 10px 8px;font-size:14px;line-height:1.2}
-}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cat{border:1px solid rgba(201,165,92,.35);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
-.cat:hover{border-color:var(--gold);background:rgba(201,165,92,.07)}
-.cat svg{width:34px;height:34px;color:var(--gold);margin-bottom:14px}
-.cat h3{font-size:20px;margin-bottom:4px}
-.cat p{font-size:15px;color:rgba(243,234,215,.72);line-height:1.45}
-@media (max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){
-  .cats{gap:10px}
-  .cat{padding:14px 14px 16px;border-radius:14px}
-  .cat svg{width:26px;height:26px;margin-bottom:8px}
-  .cat h3{font-size:17px;margin-bottom:2px}
-  .cat p{font-size:13px;line-height:1.4}
+  .g-mtall{grid-column:auto;grid-row:span 2}
 }
 .metals{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
 .metals>span:first-child{font-size:15px;color:rgba(243,234,215,.75);margin-right:6px}
@@ -295,14 +285,6 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3L2.9 9.4l6.3-.8Z"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-  <symbol id="c-ring" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="20" cy="25" r="11"/><path d="M15 9h10l3 3-8 6-8-6Z"/></symbol>
-  <symbol id="c-fedi" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="15" cy="21" r="9"/><circle cx="25" cy="21" r="9"/></symbol>
-  <symbol id="c-neck" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 6c0 11 6 17 13 17S33 17 33 6"/><path d="M20 23l4 5-4 6-4-6Z"/></symbol>
-  <symbol id="c-brace" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="20" rx="14" ry="8"/><ellipse cx="20" cy="20" rx="10" ry="4.5"/></symbol>
-  <symbol id="c-ear" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 6v6"/><circle cx="13" cy="20" r="6"/><path d="M27 6v8"/><path d="M27 14l5 7-5 8-5-8Z"/></symbol>
-  <symbol id="c-watch" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h10l1 7M15 4l-1 7M15 36h10l1-7M15 36l-1-7"/><circle cx="20" cy="20" r="9"/><path d="M20 15v5l3 2"/><path d="M29 18h2"/></symbol>
-  <symbol id="c-silver" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="26" height="26" rx="2"/><rect x="12" y="12" width="16" height="16"/></symbol>
-  <symbol id="c-gift" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="16" width="26" height="18"/><path d="M5 11h30v5H5ZM20 11v23"/><path d="M20 11c-3-6-10-6-8-1 1 2 8 1 8 1Zm0 0c3-6 10-6 8-1-1 2-8 1-8 1Z"/></symbol>
   <symbol id="c-pencil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 32l2-8 17-17 6 6-17 17Z"/><path d="M23 11l6 6"/><path d="M30 28l2 2 4-4"/></symbol>
 </svg>
 
@@ -400,8 +382,10 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <figure><img src="img/anello-collana.jpg" alt="Anello solitario e collana con punto luce su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Anelli e punti luce</figcaption></figure>
       <figure><img src="img/argenteria.jpg" alt="Cornice in argento con fiori, ciotole e profumatore in vetro rosa" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Argenteria e idee regalo</figcaption></figure>
       <figure class="g-wide"><img src="img/bracciali.jpg" alt="Due bracciali con pietre rosse e azzurre su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Bracciali</figcaption></figure>
+      <figure class="g-wide"><img src="img/orologio-collana.jpg" alt="Orologio bicolore, collana e bracciali in oro su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Orologi e catene in oro</figcaption></figure>
+      <figure class="g-tall"><img src="img/unoaerre-fedi.jpg" alt="Locandina UNOAERRE Le fedi esposta in negozio" width="586" height="810" loading="lazy" decoding="async"><figcaption>Concessionario fedi UNOAERRE</figcaption></figure>
+      <figure class="g-wide g-mtall"><picture><source media="(max-width:760px)" srcset="img/anello-orecchini-v.jpg"><img src="img/anello-orecchini.jpg" alt="Anello a fasce in oro e orecchini a cerchio in oro su velluto blu" width="1200" height="600" loading="lazy" decoding="async"></picture><figcaption>Anelli e orecchini</figcaption></figure>
     </div>
-    <div class="cats" id="cats"></div>
     <div class="metals">
       <span>Lavoriamo con</span>
       <span class="chip"><i style="background:#D4AF37"></i>Oro 18 kt</span>
@@ -409,6 +393,7 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <span class="chip"><i style="background:#C8CDD3"></i>Argento</span>
       <span class="chip"><i style="background:#A0703C"></i>Bronzo</span>
       <span class="chip"><i style="background:#8E959E"></i>Acciaio</span>
+      <span class="chip"><i style="background:linear-gradient(135deg,#C0392B 0 33%,#1F5FBF 33% 66%,#1E9E6A 66%)"></i>Pietre preziose</span>
     </div>
     <div class="custom">
       <svg><use href="#c-pencil"/></svg>
@@ -541,19 +526,6 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
 
 <script>
 {
-  const cats = [
-    ['c-ring','Anelli','Per ogni stile e occasione'],
-    ['c-fedi','Fedi nuziali','Per il giorno più importante'],
-    ['c-neck','Collane','Catene, pendenti e girocolli'],
-    ['c-brace','Bracciali','Classici e moderni'],
-    ['c-ear','Orecchini','Punti luce, cerchi e pendenti'],
-    ['c-watch','Orologi','Da uomo e da donna'],
-    ['c-silver','Argenteria','Cornici, ciotole e profumatori'],
-    ['c-gift','Oggetti da regalo','Per nascite, battesimi, ricorrenze']
-  ];
-  document.getElementById('cats').innerHTML = cats.map(([i,t,d]) =>
-    `<div class="cat"><svg><use href="#${i}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('');
-
   const svc = ['Cambio batteria','Cinturini e bracciali','Revisione orologi automatici e manuali','Ridimensionamento anelli','Saldature','Incassatura di pietre','Infilatura di collane','Pulitura e lucidatura','Rodiatura','Incisioni'];
   document.getElementById('svc').innerHTML = svc.map(s => `<li>${s}</li>`).join('');
 
