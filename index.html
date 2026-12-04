@@ -120,16 +120,16 @@ nav a:hover{color:var(--gold)}
 .g-tall{grid-row:span 2}
 .g-wide{grid-column:span 2}
 .g-wide img{object-position:50% 58%}
-.gallery picture{display:block;height:100%}
 .gallery img[src*="unoaerre"]{object-position:50% 20%}
-.gallery img[src*="orologio-collana"]{object-position:50% 50%}
-.gallery img[src*="anello-orecchini"]{object-position:50% 55%}
+.gallery img[src*="oro.jpg"],.gallery img[src*="orologi.jpg"]{object-position:50% 50%}
 @media (max-width:760px){
   /* su telefono: stessa composizione su 2 colonne invece delle foto una sotto l'altra */
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(124px,34vw,200px);gap:8px;margin-bottom:28px}
   .gallery figure{border-radius:12px}
   .gallery figcaption{padding:26px 10px 8px;font-size:14px;line-height:1.2}
-  .g-mtall{grid-column:auto;grid-row:span 2}
+  /* su telefono la locandina va accanto a Boccadamo, così le due foto verticali stanno in coppia */
+  .gallery figure:first-child{order:-2}
+  .gallery .g-poster{order:-1}
   /* la colonna è più stretta della locandina: la mostriamo intera invece di tagliare la scritta */
   .gallery img[src*="unoaerre"]{object-fit:contain;object-position:50% 0}
 }
@@ -381,13 +381,13 @@ footer{background:#141F35;color:rgba(243,234,215,.78);padding:56px 0 32px;font-s
       <p class="lead">Selezioniamo personalmente ogni pezzo, dal piccolo pensiero al regalo importante.</p>
     </div>
     <div class="gallery">
-      <figure class="g-tall"><img src="img/boccadamo.jpg" alt="Collana e orecchini Boccadamo con pietre azzurre" width="554" height="554" loading="lazy" decoding="async"><figcaption>Collane e orecchini</figcaption></figure>
-      <figure><img src="img/anello-collana.jpg" alt="Anello solitario e collana con punto luce su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Anelli e punti luce</figcaption></figure>
+      <figure class="g-tall"><img src="img/boccadamo.jpg" alt="Collana e orecchini Boccadamo con pietre azzurre" width="554" height="554" loading="lazy" decoding="async"><figcaption>Boccadamo Gioielli</figcaption></figure>
+      <figure><img src="img/anello-collana.jpg" alt="Anello solitario e collana con punto luce su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Pietre preziose</figcaption></figure>
       <figure><img src="img/argenteria.jpg" alt="Cornice in argento con fiori, ciotole e profumatore in vetro rosa" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Argenteria e idee regalo</figcaption></figure>
-      <figure class="g-wide"><img src="img/bracciali.jpg" alt="Due bracciali con pietre rosse e azzurre su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Bracciali</figcaption></figure>
-      <figure class="g-wide"><img src="img/orologio-collana.jpg" alt="Orologio bicolore, collana e bracciali in oro su velluto blu" width="1700" height="623" loading="lazy" decoding="async"><figcaption>Orologi e catene in oro</figcaption></figure>
-      <figure class="g-tall"><img src="img/unoaerre-fedi.jpg" alt="UNOAERRE, Le fedi dal 1926" width="560" height="820" loading="lazy" decoding="async"><figcaption>Concessionario fedi UNOAERRE</figcaption></figure>
-      <figure class="g-wide g-mtall"><picture><source media="(max-width:760px)" srcset="img/anello-orecchini-v.jpg"><img src="img/anello-orecchini.jpg" alt="Anello a fasce in oro e orecchini a cerchio in oro su velluto blu" width="1200" height="600" loading="lazy" decoding="async"></picture><figcaption>Anelli e orecchini</figcaption></figure>
+      <figure class="g-wide"><img src="img/bracciali.jpg" alt="Due bracciali con pietre rosse e azzurre su velluto blu" width="1376" height="768" loading="lazy" decoding="async"><figcaption>Gioielleria</figcaption></figure>
+      <figure class="g-wide"><img src="img/oro.jpg" alt="Anello, orecchini, collana e bracciali in oro su velluto blu" width="1700" height="623" loading="lazy" decoding="async"><figcaption>Oro e non solo</figcaption></figure>
+      <figure class="g-tall g-poster"><img src="img/unoaerre-fedi.jpg" alt="UNOAERRE, Le fedi dal 1926" width="560" height="820" loading="lazy" decoding="async"><figcaption>Fedi UNOAERRE</figcaption></figure>
+      <figure class="g-wide"><img src="img/orologi.jpg" alt="Due orologi in acciaio, quadrante azzurro e cronografo blu, su velluto blu" width="1700" height="623" loading="lazy" decoding="async"><figcaption>Orologi uomo e donna</figcaption></figure>
     </div>
     <div class="metals">
       <span>Lavoriamo con</span>
